@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111214">
+<title>Competition Day — Checklist</title>
+<style>
+:root{color-scheme:dark;--bg:#101113;--panel:#191a1d;--panel2:#202226;--line:#303238;--text:#f4f4f5;--muted:#a1a1aa;--red:#ef4444;--green:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 90% -10%,#3b1519 0%,transparent 55%),var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{width:min(760px,100%);margin:auto;padding:28px 18px 56px}
+header{margin-bottom:22px}
+.eyebrow{color:#f87171;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.04;margin:8px 0}
+.sub{color:var(--muted);margin:0}
+.progress{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:22px 0}
+.progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.track{height:9px;background:#303238;border-radius:20px;overflow:hidden;margin-top:12px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#dc2626,#fb7185);border-radius:20px;transition:width .2s}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:14px 0;overflow:hidden}
+.section-head{padding:17px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2{font-size:18px;margin:0}
+.tag{font-size:11px;font-weight:800;letter-spacing:.06em;color:#fecaca;background:#451a1d;padding:5px 9px;border-radius:999px}
+.items{padding:0 12px 12px}
+.item{display:flex;align-items:flex-start;gap:12px;padding:12px 8px;border-top:1px solid #2a2b30;cursor:pointer}
+.item input{appearance:none;flex:none;width:22px;height:22px;border:1.5px solid #666a73;border-radius:7px;margin:1px 0 0;background:#111214;display:grid;place-items:center;cursor:pointer}
+.item input:checked{background:var(--green);border-color:var(--green)}
+.item input:checked:after{content:"✓";font-size:15px;color:#07130b;font-weight:900}
+.item span{flex:1}
+.item.done span{color:#858891;text-decoration:line-through}
+.small{color:var(--muted);font-size:13px;margin:3px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer}
+button.primary{background:var(--red);border-color:var(--red);color:white}
+button:active{transform:scale(.98)}
+.note{color:var(--muted);font-size:12px;margin-top:18px;text-align:center}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#25272c;border:1px solid #41434a;padding:10px 15px;border-radius:12px;color:#eee;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(min-width:600px){.wrap{padding-top:42px}.items{padding:0 18px 16px}.section-head{padding:20px 24px 14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="eyebrow">SN Powerlifting · Competition day</div>
+  <h1>Checklist compétition<span style="color:#ef4444">.</span></h1>
+  <p class="sub">Ta préparation, étape par étape. Ta progression est sauvegardée automatiquement sur cet appareil.</p>
+</header>
+<div class="progress">
+  <div class="progress-top"><span>Progression générale</span><span id="count">0 / 0</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+
+<section>
+ <div class="section-head"><h2>🌙 La veille</h2><span class="tag">RÉCUPÉRATION</span></div>
+ <div class="items">
+  <label class="item"><input type="checkbox"><span>Prévoir 8 à 10 heures de sommeil<div class="small">Se coucher à une heure régulière, sans chercher à compenser avec des stimulants.</div></span></label>
+  <label class="item"><input type="checkbox"><span>Préparer mes repas habituels<div class="small">Glucides, protéines et aliments que je digère bien. Pas d'expérimentation.</div></span></label>
+  <label class="item"><input type="checkbox"><span>Préparer mon sac<div class="small">Tenue, chaussures, ceinture, genouillères si autorisées, magnésie et papiers nécessaires.</div></span></label>
+  <label class="item"><input type="checkbox"><span>Boire régulièrement<div class="small">Hydratation habituelle, sans excès ni déshydratation volontaire.</div></span></label>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><h2>🔥 Échauffement général et articulaire</h2><span class="tag">10–15 MIN</span></div>
+ <div class="items">
+  <label class="item"><input type="checkbox"><span>Vélo ou marche tranquille — 4 min</span></label>
+  <label class="item"><input type="checkbox"><span>Mobilité des chevilles — 2 × 10<div class="small">Pour la cheville droite : genou vers le mur, talon au sol, sans douleur.</div></span></label>
+  <label class="item"><input type="checkbox"><span>Mobilité des hanches — 2 × 10</span></label>
+  <label class="item"><input type="checkbox"><span>Rotations thoraciques — 10 par côté</span></label>
+  <label class="item"><input type="checkbox"><span>Band pull-aparts — 2 × 15</span></label>
+  <label class="item"><input type="checkbox"><span>Rotations externes épaules — 2 × 12</span></label>
+  <label class="item"><input type="checkbox"><span>Squats au poids du corps — 2 × 10</span></label>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><h2>🏋️ Squat — Comp</h2><span class="tag">OUVERTURE 180 KG</span></div>
+ <div class="items">
+  <label class="item"><input type="checkbox"><span>20 kg × 10</span></label>
+  <label class="item"><input type="checkbox"><span>60 kg × 5</span></label>
+  <label class="item"><input type="checkbox"><span>100 kg × 3</span></label>
+  <label class="item"><input type="checkbox"><span>125 kg × 2</span></label>
+  <label class="item"><input type="checkbox"><span>145 kg × 1</span></label>
+  <label class="item"><input type="checkbox"><span>160 kg × 1</span></label>
+  <label class="item"><input type="checkbox"><span>170 kg × 1</span></label>
+  <label class="item"><input type="checkbox"><span><b>1re tentative — 180 kg × 1</b></span></label>
+  <label class="item"><input type="checkbox"><span><b>2e tentative — 190 kg × 1</b></span></label>
+  <label class="item"><input type="checkbox"><span><b>3e tentative — 195 kg × 1</b></span></label>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><h2>🏋️ Bench — Comp</h2><span class="tag">OUVERTURE 125 KG</span></div>
+ <div class="items">
+  <label class="item"><input type="checkbox"><span>20 kg × 15</span></label>
+  <label class="item"><input type="checkbox"><span>50 kg × 5</span></label>
+  <label class="item"><input type="checkbox"><span>75 kg × 3</span></label>
+  <label class="item"><input type="checkbox"><span>90 kg × 2</span></label>
+  <label class="item"><input type="checkbox"><span>105 kg × 1</span></label>
+  <label class="item"><input type="checkbox"><span>115 kg × 1</span></label>
+  <label class="item"><input type="checkbox"><span><b>1re tentative — 125 kg × 1</b><div class="small">Pause et commandes de compétition.</div></span></label>
+  <label class="item"><input type="checkbox"><span><b>2e tentative — 130 kg × 1</b></span></label>
+  <label class="item"><input type="checkbox"><span><b>3e tentative — 132,5 kg × 1</b></span></label>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><h2>🏋️ Deadlift — Comp</h2><span class="tag">OUVERTURE 200 KG</span></div>
+ <div class="items">
+  <label class="item"><input type="checkbox"><span>60 kg × 5</span></label>
+  <label class="item"><input type="checkbox"><span>100 kg × 3</span></label>
+  <label class="item"><input type="checkbox"><span>130 kg × 2</span></label>
+  <label class="item"><input type="checkbox"><span>155 kg × 1</span></label>
+  <label class="item"><input type="checkbox"><span>175 kg × 1</span></label>
+  <label class="item"><input type="checkbox"><span>190 kg × 1</span></label>
+  <label class="item"><input type="checkbox"><span><b>1re tentative — 200 kg × 1</b></span></label>
+  <label class="item"><input type="checkbox"><span><b>2e tentative — 210 kg × 1</b></span></label>
+  <label class="item"><input type="checkbox"><span><b>3e tentative — 212,5 kg × 1</b></span></label>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><h2>🧠 Entre les tentatives</h2><span class="tag">GESTION</span></div>
+ <div class="items">
+  <label class="item"><input type="checkbox"><span>Boire par petites quantités et rester au chaud</span></label>
+  <label class="item"><input type="checkbox"><span>Éviter de rester assis trop longtemps</span></label>
+  <label class="item"><input type="checkbox"><span>Garder une respiration calme et visualiser la barre</span></label>
+  <label class="item"><input type="checkbox"><span>Confirmer la tentative suivante avec mon entraîneur</span></label>
+  <label class="item"><input type="checkbox"><span>Ne pas augmenter si la tentative précédente est ratée</span></label>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><h2>✅ Vérifications finales</h2><span class="tag">PLATEAU</span></div>
+ <div class="items">
+  <label class="item"><input type="checkbox"><span>Tenue et matériel conformes au règlement</span></label>
+  <label class="item"><input type="checkbox"><span>Charges et ordres annoncés au coach / chargeur</span></label>
+  <label class="item"><input type="checkbox"><span>Commandes arbitrales maîtrisées</span></label>
+  <label class="item"><input type="checkbox"><span>Barres adaptées à mon état réel du jour</span></label>
+ </div>
+</section>
+
+<div class="actions">
+ <button class="primary" id="reset">Réinitialiser les cases</button>
+ <button id="print">Imprimer / PDF</button>
+</div>
+<p class="note">Sauvegarde automatique locale · Les cases restent cochées sur ce navigateur et cet appareil.</p>
+</main>
+<div class="toast" id="toast">Progression sauvegardée</div>
+<script>
+(function(){
+ const KEY='sn-powerlifting-competition-checklist-v1';
+ const boxes=[...document.querySelectorAll('input[type="checkbox"]')];
+ const count=document.getElementById('count'),fill=document.getElementById('fill'),toast=document.getElementById('toast');
+ let toastTimer;
+ function update(){
+   const done=boxes.filter(b=>b.checked).length;
+   count.textContent=done+' / '+boxes.length;
+   fill.style.width=(done/boxes.length*100)+'%';
+   boxes.forEach(b=>b.closest('.item').classList.toggle('done',b.checked));
+ }
+ function save(){
+   localStorage.setItem(KEY,JSON.stringify(boxes.map(b=>b.checked)));
+   update();
+   toast.classList.add('show');
+   clearTimeout(toastTimer);
+   toastTimer=setTimeout(()=>toast.classList.remove('show'),900);
+ }
+ try{
+   const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+   if(Array.isArray(saved)) boxes.forEach((b,i)=>b.checked=!!saved[i]);
+ }catch(e){}
+ boxes.forEach(b=>b.addEventListener('change',save));
+ document.getElementById('reset').addEventListener('click',()=>{
+   if(!confirm('Réinitialiser toutes les cases ?'))return;
+   boxes.forEach(b=>b.checked=false);save();
+ });
+ document.getElementById('print').addEventListener('click',()=>window.print());
+ update();
+})();
+</script>
+</body>
+</html>
